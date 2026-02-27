@@ -1,0 +1,20 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: learn-k8s
+build:
+  local:
+    push: false
+  tagPolicy:
+    sha256: {}
+  artifacts:
+    - image: learn-k8s
+      docker:
+        dockerfile: Dockerfile
+deploy:
+  helm:
+    releases:
+      - name: learn-k8s
+        chartPath: helm
+        setValueTemplates:
+          image.tag: "{{.IMAGE_TAG}}"

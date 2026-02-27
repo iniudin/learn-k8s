@@ -1,0 +1,6 @@
+# envs/dev.yaml
+replicaCount: 1
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi

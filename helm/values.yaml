@@ -1,0 +1,24 @@
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 80
+
+image:
+  repository: learn-k8s
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+probes:
+  livenessPath: "/health"
+  readinessPath: "/ready"
+  livenessDelay: 5
+  readinessDelay: 10
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
